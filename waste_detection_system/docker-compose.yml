@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  dashboard:
+    build: ./dashboard
+    ports:
+      - "3000:3000"
+    # Load environment variables from the local .env file
+    env_file:
+      - ./dashboard/.env.local
+    restart: always
+
+  detection:
+    build: ./detection
+    # Load environment variables from the local .env file
+    env_file:
+      - ./detection/.env
+    # Volume for temp_processing so we can inspect files if needed, or persist them
+    volumes:
+      - ./detection/temp_processing:/app/temp_processing
+    restart: always

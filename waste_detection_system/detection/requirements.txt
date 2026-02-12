@@ -1,0 +1,6 @@
+ultralytics
+easyocr
+supabase
+opencv-python-headless
+python-dotenv
+numpy
